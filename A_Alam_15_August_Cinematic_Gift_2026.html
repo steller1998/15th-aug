@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.Alam Computer Institute — 15 August 2026</title>
+<meta name="description" content="A.Alam Computer Institute ৰ তৰফৰ পৰা ১৫ আগষ্টৰ আন্তৰিক শুভকামনা।">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Sans+Assamese:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body{
+  background:#020407;color:#fff;font-family:'Noto Sans Assamese','Inter',Arial,sans-serif;
+}
+:root{
+  --orange:#ff8b18;--green:#17c846;--blue:#1684df;
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- LOADING ---------- */
+#intro{
+  position:fixed;inset:0;z-index:100;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(24,70,110,.25),transparent 30%),
+    #020407;
+  transition:opacity 1.4s ease,visibility 1.4s ease;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.loader{text-align:center;width:min(90vw,500px)}
+.loader-ring{
+  width:100px;height:100px;margin:auto;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 0 45px rgba(22,132,223,.12);
+}
+.loader-ring:before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--orange);
+  border-right-color:#fff;border-bottom-color:var(--green);
+  animation:spin 2.5s linear infinite;
+}
+.loader-chakra{font-size:58px;color:#1684df;animation:spin 8s linear infinite}
+.loader-name{margin-top:25px;font-size:11px;letter-spacing:4px;color:#aab3bd}
+.loader-bar{height:2px;background:rgba(255,255,255,.1);margin:22px auto 10px;overflow:hidden}
+.loader-bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--orange),#fff,var(--green));animation:loadbar 3.3s ease forwards}
+.loader-status{font-size:10px;letter-spacing:3px;color:#6e7883}
+@keyframes loadbar{to{width:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- MAIN ---------- */
+main{position:relative;z-index:2;opacity:0;transition:opacity 1.2s ease}
+main.show{opacity:1}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;position:relative;display:grid;place-items:center;
+  overflow:hidden;text-align:center;padding:110px 6% 80px;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(18,42,65,.75),transparent 37%),
+    linear-gradient(180deg,#020407,#050a0e 60%,#020407);
+}
+.hero-content{position:relative;z-index:5;max-width:1100px}
+.hero-kicker{
+  font-size:10px;letter-spacing:6px;color:#9ba7b3;text-transform:uppercase;
+  opacity:0;animation:rise 1s 1s forwards;
+}
+.hero-date{
+  margin-top:18px;font-family:Cinzel,serif;font-size:clamp(18px,3vw,28px);
+  letter-spacing:8px;color:#dce3ea;opacity:0;animation:rise 1s 1.15s forwards;
+}
+.hero-title{
+  margin-top:24px;font-family:Cinzel,serif;font-weight:900;
+  font-size:clamp(50px,10vw,130px);line-height:.82;letter-spacing:-5px;
+}
+.hero-title div{opacity:0;transform:translateY(50px);animation:titleIn 1.1s forwards}
+.hero-title .orange{color:var(--orange);text-shadow:0 0 50px rgba(255,139,24,.22);animation-delay:1.35s}
+.hero-title .white{color:#fff;text-shadow:0 0 35px rgba(255,255,255,.14);animation-delay:1.55s}
+.hero-title .green{color:var(--green);text-shadow:0 0 50px rgba(23,200,70,.2);animation-delay:1.75s}
+.hero-sub{
+  max-width:700px;margin:28px auto 0;color:#aab4bf;font-size:14px;line-height:1.9;
+  opacity:0;animation:rise 1s 2s forwards;
+}
+.scroll-hint{
+  margin-top:38px;color:#69747f;font-size:9px;letter-spacing:4px;
+  opacity:0;animation:rise 1s 2.4s forwards,bounce 2s 3.4s infinite;
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes titleIn{to{opacity:1;transform:none}}
+@keyframes bounce{50%{transform:translateY(8px)}}
+
+/* ---------- SMOKE ---------- */
+.smoke{position:absolute;border-radius:50%;filter:blur(35px);mix-blend-mode:screen;pointer-events:none}
+.smoke-a{
+  width:650px;height:520px;left:-280px;top:20%;
+  background:radial-gradient(ellipse,#ff5500 0%,#ff982e 25%,transparent 68%);
+  opacity:.45;animation:smokeA 10s ease-in-out infinite;
+}
+.smoke-g{
+  width:650px;height:540px;right:-290px;bottom:5%;
+  background:radial-gradient(ellipse,#00a42d 0%,#3bdd65 22%,transparent 68%);
+  opacity:.42;animation:smokeG 12s ease-in-out infinite;
+}
+.smoke-w{
+  width:650px;height:420px;left:32%;bottom:-180px;
+  background:radial-gradient(ellipse,#fff,transparent 65%);
+  opacity:.09;animation:smokeW 11s ease-in-out infinite;
+}
+@keyframes smokeA{50%{transform:translate(170px,55px)scale(1.35)rotate(12deg)}}
+@keyframes smokeG{50%{transform:translate(-160px,-65px)scale(1.3)rotate(-12deg)}}
+@keyframes smokeW{50%{transform:translateY(-100px)scale(1.35)}}
+
+/* ---------- KITES / FLOATERS ---------- */
+.kite{position:absolute;z-index:4;font-size:40px;opacity:.65;filter:drop-shadow(0 0 12px rgba(255,255,255,.2))}
+.k1{left:8%;top:24%;animation:fly1 12s ease-in-out infinite}.k2{right:9%;top:28%;animation:fly2 15s ease-in-out infinite}.k3{left:44%;top:9%;animation:fly3 17s ease-in-out infinite}
+@keyframes fly1{50%{transform:translate(100px,100px)rotate(20deg)}}
+@keyframes fly2{50%{transform:translate(-120px,110px)rotate(-20deg)}}
+@keyframes fly3{50%{transform:translate(90px,130px)rotate(15deg)}}
+
+/* ---------- INSTITUTE REVEAL ---------- */
+.institute-stage{
+  min-height:100vh;position:relative;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,139,24,.08),transparent 28%),
+    #030609;
+  overflow:hidden;
+}
+.institute-content{text-align:center;position:relative;z-index:5;opacity:0;transform:translateY(70px)}
+.institute-stage.active .institute-content{animation:instituteReveal 1.6s ease forwards}
+@keyframes instituteReveal{to{opacity:1;transform:none}}
+.institute-small{font-size:10px;letter-spacing:5px;color:#77828d}
+.institute-name{
+  margin-top:20px;font-family:Cinzel,serif;font-weight:900;
+  font-size:clamp(48px,8vw,100px);line-height:.9;
+  text-shadow:0 0 45px rgba(255,255,255,.08);
+}
+.institute-name .a{color:var(--orange)}.institute-name .c{color:#fff}
+.institute-name .i{color:var(--green)}
+.institute-line{width:min(450px,70vw);height:1px;margin:30px auto;background:linear-gradient(90deg,transparent,var(--orange),#fff,var(--green),transparent);transform:scaleX(0)}
+.institute-stage.active .institute-line{animation:lineIn 1.3s 1s forwards}
+@keyframes lineIn{to{transform:scaleX(1)}}
+.institute-sub{font-size:15px;color:#aab3bd;line-height:1.9}
+.institute-sub strong{color:#fff}
+.scroll-next{margin-top:35px;color:#69747f;font-size:9px;letter-spacing:4px}
+
+/* ---------- ASSAMESE WISH ---------- */
+.assamese{
+  min-height:100vh;position:relative;display:grid;place-items:center;
+  padding:100px 7%;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(14,42,67,.75),transparent 40%),
+    linear-gradient(180deg,#020407,#06101a,#020407);
+}
+.assamese-card{
+  max-width:1050px;width:100%;text-align:center;padding:70px 7%;
+  border:1px solid rgba(255,255,255,.12);border-radius:40px;
+  background:rgba(255,255,255,.045);backdrop-filter:blur(18px);
+  box-shadow:0 35px 110px rgba(0,0,0,.38);
+  opacity:0;transform:translateY(50px);
+}
+.assamese.active .assamese-card{animation:cardIn 1.4s ease forwards}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.assamese-label{font-size:10px;letter-spacing:4px;color:#8f9aa5}
+.assamese-title{
+  margin-top:22px;font-size:clamp(31px,5vw,64px);font-weight:800;line-height:1.25;
+}
+.assamese-title .o{color:var(--orange)}.assamese-title .g{color:var(--green)}
+.assamese-text{
+  margin:28px auto 0;max-width:850px;font-size:clamp(16px,2vw,22px);
+  line-height:2;color:#d4dae0;
+}
+.assamese-text b{color:#fff}
+.signature{
+  margin-top:35px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+  color:#89949f;font-size:13px;line-height:1.9;
+}
+.signature strong{color:#fff;font-size:18px}
+
+/* ---------- FINAL FLAG ---------- */
+.final{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:grid;place-items:center;text-align:center;
+  background:#020407;
+}
+.final-smoke{position:absolute;bottom:-120px;width:700px;height:550px;filter:blur(38px);opacity:0;transition:opacity 2s}
+.final.active .final-smoke{opacity:.7}
+.final-smoke.o{left:-180px;background:radial-gradient(ellipse,#ff5b00,#ff982e,transparent 67%);animation:finalSmokeO 8s ease-in-out infinite}
+.final-smoke.g{right:-180px;background:radial-gradient(ellipse,#00a32e,#41d968,transparent 67%);animation:finalSmokeG 9s ease-in-out infinite}
+.final-smoke.w{left:31%;background:radial-gradient(ellipse,#fff,transparent 65%);opacity:0!important}
+.final.active .final-smoke.w{opacity:.16!important}
+@keyframes finalSmokeO{50%{transform:translate(140px,-100px)scale(1.25)}}@keyframes finalSmokeG{50%{transform:translate(-140px,-100px)scale(1.25)}}
+
+.flag-reveal{position:relative;z-index:6;width:min(720px,82vw);transform:translateY(100px)scale(.72);opacity:0}
+.final.active .flag-reveal{animation:flagReveal 2.2s 1.2s cubic-bezier(.16,.8,.2,1) forwards}
+@keyframes flagReveal{to{opacity:1;transform:none}}
+.final-flag{
+  position:relative;aspect-ratio:1.65/1;overflow:hidden;
+  box-shadow:0 25px 100px rgba(0,0,0,.65),0 0 70px rgba(255,255,255,.08);
+  transform:perspective(900px)rotateY(-7deg);
+  animation:bigWave 4s ease-in-out infinite;
+}
+.final-flag:after{
+  content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.15),transparent 28%,rgba(0,0,0,.12) 72%,transparent);
+  animation:shine 3s ease-in-out infinite;
+}
+.final-flag .s,.final-flag .w,.final-flag .g{height:33.333%}
+.final-flag .s{background:#ff9933}.final-flag .w{background:#fff;display:grid;place-items:center}.final-flag .g{background:#138808}
+.big-chakra{width:30%;aspect-ratio:1;border:6px solid #000080;border-radius:50%;display:grid;place-items:center;color:#000080;font:clamp(50px,9vw,95px)serif}
+@keyframes bigWave{50%{transform:perspective(900px)rotateY(7deg)skewY(-1deg)}}@keyframes shine{50%{transform:translateX(18%)}}
+.final-title{position:relative;z-index:7;margin-top:45px;opacity:0;transform:translateY(30px)}
+.final.active .final-title{animation:finalText 1.4s 2.6s forwards}
+.final-title h2{font-family:Cinzel,serif;font-size:clamp(34px,6vw,70px);letter-spacing:2px}
+.final-title p{margin-top:15px;color:#9ba5af;font-size:13px;letter-spacing:2px}
+@keyframes finalText{to{opacity:1;transform:none}}
+
+/* ---------- THANK YOU ---------- */
+.thankyou{
+  min-height:75vh;position:relative;z-index:2;display:grid;place-items:center;
+  text-align:center;padding:90px 7%;
+  background:linear-gradient(180deg,#020407,#050b0f);
+}
+.ty-inner{max-width:850px;opacity:0;transform:translateY(45px)}
+.thankyou.active .ty-inner{animation:cardIn 1.4s ease forwards}
+.ty-top{font-size:11px;letter-spacing:5px;color:#77828d}
+.ty-title{font-family:Cinzel,serif;font-size:clamp(42px,7vw,82px);margin-top:22px}
+.ty-title .o{color:var(--orange)}.ty-title .g{color:var(--green)}
+.ty-text{margin:25px auto 0;color:#aab4bd;line-height:1.9;font-size:15px}
+.from{margin-top:30px;font-family:'Playfair Display',serif;font-style:italic;font-size:25px;color:#fff}
+.from span{color:var(--orange)}
+footer{position:relative;z-index:5;padding:30px 7%;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;color:#66717c;font-size:10px}
+footer strong{color:#fff}
+
+@media(max-width:800px){
+ nav{display:none}.hero{min-height:100svh}.hero-title{letter-spacing:-3px}
+ .smoke-a,.smoke-g{width:470px;height:400px}
+ .assamese-card{padding:50px 25px;border-radius:28px}
+ .final{min-height:100svh}.big-chakra{border-width:4px}
+ footer{flex-direction:column;gap:10px;text-align:center}
+}
+@media(max-width:480px){
+ .hero-title{font-size:47px}.hero-sub{font-size:13px}
+ .hero-date{letter-spacing:5px;font-size:16px}
+ .assamese-text{font-size:15px;line-height:1.9}
+ .final-title h2{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+
+<!-- OPENING LOADER -->
+<div id="intro">
+  <div class="loader">
+    <div class="loader-ring"><div class="loader-chakra">☸</div></div>
+    <div class="loader-name">A.ALAM COMPUTER INSTITUTE</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-status" id="status">PREPARING SOMETHING SPECIAL...</div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- PAGE 1: CINEMATIC 15 AUGUST -->
+<section class="hero">
+  <div class="smoke smoke-a"></div><div class="smoke smoke-g"></div><div class="smoke smoke-w"></div>
+  <div class="kite k1">🪁</div><div class="kite k2">🪁</div><div class="kite k3">🪁</div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">THE SPIRIT OF INDIA • 15 AUGUST 2026</div>
+    <div class="hero-date">১৫ আগষ্ট</div>
+    <div class="hero-title">
+      <div class="orange">HAPPY</div>
+      <div class="white">INDEPENDENCE</div>
+      <div class="green">DAY</div>
+    </div>
+    <p class="hero-sub">স্বাধীনতা কেৱল এটা দিনৰ উৎসৱ নহয় — ই আমাৰ সপোন, সাহস, জ্ঞান আৰু আগুৱাই যোৱাৰ প্ৰেৰণা।</p>
+    <div class="scroll-hint">SCROLL • KEEP THE CELEBRATION GOING ↓</div>
+  </div>
+</section>
+
+<!-- PAGE 2: INSTITUTE -->
+<section class="institute-stage">
+  <div class="smoke smoke-a"></div><div class="smoke smoke-g"></div>
+  <div class="institute-content">
+    <div class="institute-small">A SPECIAL INDEPENDENCE DAY GREETING FROM</div>
+    <div class="institute-name"><span class="a">A.Alam</span> <span class="c">Computer</span> <span class="i">Institute</span></div>
+    <div class="institute-line"></div>
+    <div class="institute-sub">
+      <strong>শিকক, আগুৱাই যাওক, নিজৰ সপোনক বাস্তৱ কৰক।</strong><br>
+      আমাৰ ছাত্ৰ-ছাত্ৰীসকলেই আমাৰ দেশৰ ভৱিষ্যৎ।
+    </div>
+    <div class="scroll-next">NEXT • A MESSAGE FOR YOU ↓</div>
+  </div>
+</section>
+
+<!-- PAGE 3: ASSAMESE WISH -->
+<section class="assamese">
+  <div class="assamese-card">
+    <div class="assamese-label">১৫ আগষ্টৰ আন্তৰিক শুভকামনা</div>
+    <h2 class="assamese-title"><span class="o">স্বাধীনতা দিৱসৰ</span><br><span class="g">আন্তৰিক শুভকামনা</span></h2>
+    <p class="assamese-text">
+      <b>A.Alam Computer Institute</b> ৰ তৰফৰ পৰা আমাৰ মৰমৰ সকলো ছাত্ৰ-ছাত্ৰী,
+      অভিভাৱক, শিক্ষক-শিক্ষয়িত্ৰী আৰু সমূহ দেশবাসীলৈ
+      <b>১৫ আগষ্টৰ আন্তৰিক শুভেচ্ছা আৰু শুভকামনা।</b><br><br>
+      আপোনালোকৰ সপোনবোৰ সদায় ডাঙৰ হওক, জ্ঞান আৰু শিক্ষাৰ পোহৰে
+      আপোনালোকৰ জীৱন আলোকিত কৰক। পৰিশ্ৰম, সততা আৰু আত্মবিশ্বাসেৰে
+      আগুৱাই গৈ নিজৰ ভৱিষ্যৎ সুন্দৰ কৰি তোলক।
+      আমাৰ যুৱ প্ৰজন্মৰ জ্ঞান, দক্ষতা আৰু সৃষ্টিশীলতাই এখন
+      শক্তিশালী আৰু উন্নত ভাৰত গঢ়ি তুলক — এয়াই আমাৰ কামনা।
+    </p>
+    <div class="signature">
+      <strong>আপোনালোক সকলোলৈ মৰম আৰু শুভকামনা।</strong><br>
+      A.Alam Computer Institute
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: FLAG FROM SMOKE -->
+<section class="final">
+  <div class="final-smoke o"></div><div class="final-smoke w"></div><div class="final-smoke g"></div>
+  <div>
+    <div class="flag-reveal">
+      <div class="final-flag">
+        <div class="s"></div>
+        <div class="w"><div class="big-chakra">☸</div></div>
+        <div class="g"></div>
+      </div>
+    </div>
+    <div class="final-title">
+      <h2>A.Alam Computer Institute</h2>
+      <p>জ্ঞান • দক্ষতা • সপোন • ভৱিষ্যৎ</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: THANK YOU -->
+<section class="thankyou">
+  <div class="ty-inner">
+    <div class="ty-top">ONE LAST MESSAGE</div>
+    <h2 class="ty-title"><span class="o">THANK YOU</span><br><span class="g">TO ALL</span></h2>
+    <p class="ty-text">
+      এই বিশেষ দিনটো আমাৰ সৈতে উদযাপন কৰাৰ বাবে সকলোকে ধন্যবাদ।
+      আপোনালোকৰ মৰম, বিশ্বাস আৰু সহযোগিতাই আমাক সদায় আগুৱাই যাবলৈ অনুপ্ৰেৰণা দিয়ে।
+      আপোনালোকৰ ভৱিষ্যৎ উজ্জ্বল হওক — এয়াই আমাৰ আন্তৰিক কামনা।
+    </p>
+    <div class="from">With love & best wishes — <span>Sharif Uddin</span></div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 <strong>A.Alam Computer Institute</strong></div>
+  <div>15 AUGUST 2026 • HAPPY INDEPENDENCE DAY 🇮🇳</div>
+</footer>
+
+</main>
+
+<script>
+/* ---------- INTRO SEQUENCE ---------- */
+const intro=document.getElementById('intro');
+const main=document.getElementById('main');
+const status=document.getElementById('status');
+
+setTimeout(()=>status.textContent='LIGHTS • SMOKE • FIREWORKS • INDIA',900);
+setTimeout(()=>status.textContent='CREATING YOUR INDEPENDENCE DAY EXPERIENCE',1800);
+setTimeout(()=>{
+  intro.classList.add('hide');
+  main.classList.add('show');
+  setTimeout(()=>document.querySelector('.institute-stage').classList.add('active'),3600);
+  setTimeout(()=>document.querySelector('.assamese').classList.add('active'),7200);
+  setTimeout(()=>document.querySelector('.final').classList.add('active'),11000);
+  setTimeout(()=>document.querySelector('.thankyou').classList.add('active'),15000);
+},3600);
+
+/* ---------- STARS ---------- */
+const stars=document.getElementById('stars'),sc=stars.getContext('2d');
+let W=0,H=0,S=[];
+function resize(){
+  W=stars.width=innerWidth*devicePixelRatio;
+  H=stars.height=innerHeight*devicePixelRatio;
+  stars.style.width=innerWidth+'px';stars.style.height=innerHeight+'px';
+  sc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  W=innerWidth;H=innerHeight;
+}
+resize();addEventListener('resize',resize);
+for(let i=0;i<130;i++)S.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.2,a:Math.random()*.5+.1});
+function starLoop(){
+ sc.clearRect(0,0,innerWidth,innerHeight);
+ S.forEach(s=>{s.a+=((Math.random()-.5)*.02);s.a=Math.max(.05,Math.min(.7,s.a));sc.globalAlpha=s.a;sc.fillStyle='#fff';sc.beginPath();sc.arc(s.x,s.y,s.r,0,Math.PI*2);sc.fill()});
+ requestAnimationFrame(starLoop);
+}
+starLoop();
+
+/* ---------- FIREWORKS ---------- */
+const fx=document.getElementById('fx'),ctx=fx.getContext('2d');
+let FW=0,FH=0,particles=[],rockets=[];
+function resizeFx(){FW=fx.width=innerWidth;FH=fx.height=innerHeight}
+resizeFx();addEventListener('resize',resizeFx);
+
+function explode(x,y){
+  const colors=['#ff9933','#ffffff','#138808','#54a8ff'];
+  for(let i=0;i<90;i++){
+    const a=Math.random()*Math.PI*2,s=Math.random()*5+1.5;
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:colors[i%4],size:Math.random()*2+1});
+  }
+}
+function launch(){
+  const x=Math.random()*FW, target=FH*(.15+Math.random()*.3);
+  rockets.push({x,y:FH+10,vy:-(7+Math.random()*2.5),target});
+}
+function fxLoop(){
+  ctx.clearRect(0,0,FW,FH);
+  rockets=rockets.filter(r=>{
+    r.y+=r.vy;r.vy+=.06;
+    ctx.globalAlpha=.8;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fill();
+    if(r.y<=r.target){explode(r.x,r.y);return false}return true;
+  });
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.99;p.life-=.015;
+    ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;requestAnimationFrame(fxLoop);
+}
+fxLoop();
+setInterval(launch,1050);
+setTimeout(()=>{for(let i=0;i<4;i++)setTimeout(launch,i*250)},4500);
+
+/* ---------- AUTO SCENE CUES ---------- */
+let sceneTimer=setInterval(()=>{
+  const sections=[...document.querySelectorAll('section')];
+  const y=scrollY+innerHeight*.5;
+  let active=0;
+  sections.forEach((s,i)=>{if(y>=s.offsetTop)active=i});
+  if(active===0 && scrollY<innerHeight*.25){
+    // Keep the cinematic opening calm; fireworks remain active.
+  }
+},500);
+
+/* Add stronger bursts as the user reaches major scenes */
+addEventListener('scroll',()=>{
+  if(Math.random()<.18)explode(Math.random()*innerWidth,Math.random()*innerHeight*.4);
+});
+</script>
+</body>
+</html>
